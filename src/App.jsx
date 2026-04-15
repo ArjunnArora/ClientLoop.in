@@ -416,7 +416,13 @@ function Website({ onAdminClick }) {
                   </div>
                   <div><span className="field-label">WhatsApp Number</span><input placeholder="+91 98765 43210" value={formData.phone} onChange={e=>setFormData({...formData,phone:e.target.value})}/></div>
                   <button className="btn-primary" style={{ justifyContent:"center", padding:"15px", marginTop:4, fontSize:15 }}
-                    onClick={()=>{ if(formData.name&&formData.phone) setSubmitted(true); }}>
+                    onClick={()=>{
+                      if(formData.name&&formData.phone){
+                        const msg = "New enquiry via ClientLoop website%0A%0AName: "+encodeURIComponent(formData.name)+"%0ABusiness: "+encodeURIComponent(formData.business||"Not provided")+"%0AType: "+encodeURIComponent(formData.type||"Not specified")+"%0APhone: "+encodeURIComponent(formData.phone)+"%0A%0AThey have requested a free call.";
+                        window.open("https://wa.me/919355513151?text="+msg,"_blank");
+                        setSubmitted(true);
+                      }
+                    }}>
                     Request Free Call
                   </button>
                   <p style={{ color:C.textLight, fontSize:12, textAlign:"center" }}>No commitment. Straightforward conversation about your business.</p>
