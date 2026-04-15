@@ -61,6 +61,32 @@ select option{background:#fff;}
 .section-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${C.textMuted};}
 .divider{height:1px;background:${C.border};margin:0;}
 
+
+/* ── MOBILE RESPONSIVE ────────────────────────────── */
+@media(max-width:768px){
+  .nav-bar .nav-inner{padding:0 16px;height:58px;}
+  .nav-links{display:none;}
+  .hero-grid{grid-template-columns:1fr !important;gap:32px !important;padding:60px 20px 48px !important;}
+  .hero-card{display:none !important;}
+  .stats-grid{grid-template-columns:1fr !important;}
+  .stats-grid > div{border-right:none !important;border-bottom:1px solid #e2eaf6;padding:28px 20px !important;}
+  .stats-grid > div:last-child{border-bottom:none;}
+  .ba-grid{grid-template-columns:1fr !important;}
+  .services-grid{grid-template-columns:1fr !important;}
+  .process-grid{grid-template-columns:1fr !important;}
+  .process-grid > div{border-right:none !important;border-bottom:1px solid #e2eaf6;}
+  .process-grid > div:last-child{border-bottom:none;}
+  .testimonials-grid{grid-template-columns:1fr !important;}
+  .section-inner{padding:60px 20px !important;}
+  .stat-number{font-size:42px !important;}
+  .wa-float{bottom:16px;right:16px;padding:12px 16px;font-size:12px;}
+  .btn-wa,.btn-primary,.btn-ghost{font-size:13px;padding:12px 20px;}
+  .hero-buttons{flex-direction:column;gap:10px !important;}
+  .hero-buttons a,.hero-buttons button{width:100%;justify-content:center;}
+  .footer-inner{flex-direction:column;gap:12px;text-align:center;}
+  .nav-cta{display:none;}
+}
+
 /* Admin panel styles */
 .admin-card{background:${C.surface};border:1px solid ${C.border};border-radius:8px;padding:24px;box-shadow:${C.shadow};}
 .status-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:3px;font-size:11px;font-weight:600;letter-spacing:.04em;}
@@ -121,7 +147,7 @@ function Nav({ onAdminClick }) {
             <span style={{ background:C.gradGreen, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>Loop</span>
           </div>
         </div>
-        <div style={{ display:"flex", gap:32 }}>
+        <div className="nav-links" style={{ display:"flex", gap:32 }}>
           {["Services","Process","Contact"].map(t=>(
             <button key={t} onClick={()=>scrollTo(t.toLowerCase())} style={{ background:"none", border:"none", color:C.textMuted, fontSize:14, fontWeight:500, cursor:"pointer", fontFamily:"'Outfit',sans-serif", transition:"color .2s" }}
               onMouseEnter={e=>e.target.style.color=C.text} onMouseLeave={e=>e.target.style.color=C.textMuted}>
@@ -129,7 +155,7 @@ function Nav({ onAdminClick }) {
             </button>
           ))}
         </div>
-        <div style={{ display:"flex", gap:10, alignItems:"center" }}>
+        <div className="nav-cta" style={{ display:"flex", gap:10, alignItems:"center" }}>
           <button onClick={onAdminClick} style={{ background:"none", border:"none", color:C.textLight, fontSize:12, cursor:"pointer", fontFamily:"'Outfit',sans-serif", letterSpacing:".06em" }}>Admin</button>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-wa" style={{ padding:"9px 18px", fontSize:13 }}>
             <WAIcon size={14}/> Book Free Call
@@ -301,7 +327,7 @@ function Website({ onAdminClick }) {
               </div>
             </div>
           </Reveal>
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:1, border:`1px solid ${C.border}`, borderRadius:8, overflow:"hidden" }}>
+          <div className="services-grid" style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:1, border:`1px solid ${C.border}`, borderRadius:8, overflow:"hidden" }}>
             {services.map((s,i)=>(
               <Reveal key={i} delay={i*0.06}>
                 <div style={{ background:C.surface, padding:36, borderRight:i%2===0?`1px solid ${C.border}`:"none", borderBottom:i<2?`1px solid ${C.border}`:"none", position:"relative", transition:"background .2s" }}
@@ -338,7 +364,7 @@ function Website({ onAdminClick }) {
               <h2 style={{ fontFamily:"'Instrument Serif',serif", fontSize:"clamp(32px,3.5vw,48px)", fontWeight:400, letterSpacing:"-.02em" }}>Up and running in 48 hours.</h2>
             </div>
           </Reveal>
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:1, border:`1px solid ${C.border}`, borderRadius:8, overflow:"hidden" }}>
+          <div className="process-grid" style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:1, border:`1px solid ${C.border}`, borderRadius:8, overflow:"hidden" }}>
             {[
               { n:"01", title:"Discovery call", desc:"A 15-minute conversation to understand your business, your clients, and where revenue is being lost." },
               { n:"02", title:"System setup", desc:"We configure everything — reminders, follow-ups, and re-engagement sequences. Zero involvement required from you." },
@@ -365,7 +391,7 @@ function Website({ onAdminClick }) {
               <h2 style={{ fontFamily:"'Instrument Serif',serif", fontSize:"clamp(32px,3.5vw,48px)", fontWeight:400, letterSpacing:"-.02em" }}>Client outcomes.</h2>
             </div>
           </Reveal>
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:20 }}>
+          <div className="testimonials-grid" style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:20 }}>
             {testimonials.map((t,i)=>(
               <Reveal key={i} delay={i*0.1}>
                 <div className="card" style={{ borderRadius:8 }}>
@@ -435,7 +461,7 @@ function Website({ onAdminClick }) {
 
       {/* FOOTER */}
       <footer style={{ background:C.text, color:"rgba(255,255,255,.5)", padding:"40px 32px", borderTop:`1px solid rgba(255,255,255,.05)` }}>
-        <div style={{ maxWidth:1120, margin:"0 auto", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+        <div className="footer-inner" style={{ maxWidth:1120, margin:"0 auto", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
           <div style={{ display:"flex", alignItems:"center", gap:10 }}>
             <InfinityLogo size={28}/>
             <span style={{ color:"rgba(255,255,255,.8)", fontWeight:600, fontSize:15 }}>ClientLoop</span>
